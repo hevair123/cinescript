@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cosmos-950: #05060f;
+  --color-cosmos-900: #0a0b1a;
+  --color-cosmos-850: #0d0f20;
+  --color-cosmos-800: #101226;
+  --color-cosmos-700: #181a35;
+  --color-cosmos-600: #1e2140;
+  --color-cosmos-500: #252848;
+  --color-cosmos-400: #3a3f6e;
+  --color-cosmos-300: #5a6098;
+  --color-cosmos-200: #8890c4;
+  --color-cosmos-100: #c4c8e8;
+  --color-cosmos-50: #e8eaf5;
+  --color-gold-600: #b8941c;
+  --color-gold-500: #d4af37;
+  --color-gold-400: #e8c84c;
+  --color-gold-300: #f5df7a;
+  --color-gold-100: #fdf5d0;
+}
+
+body {
+  background-color: #05060f;
+  color: #c4c8e8;
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #101226;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3f6e;
+  border-radius: 3px;
+}
+
+/* Streaming cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.streaming-cursor::after {
+  content: '▋';
+  animation: blink 1s infinite;
+  color: #d4af37;
+  margin-left: 1px;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* Phase progress dots */
+.phase-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
